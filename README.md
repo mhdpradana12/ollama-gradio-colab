@@ -1,6 +1,6 @@
 # Ollama di Google Colab
 
-Satu file Python (`ollama.py`) untuk menjalankan [Ollama](https://ollama.com) di runtime GPU Google Colab, lengkap dengan UI Gradio untuk menarik, menghapus, dan mengobrol dengan model GGUF dari Hugging Face. Opsional: buka API Ollama ke internet lewat Cloudflare Tunnel.
+Satu file Python (`main.py`) untuk menjalankan [Ollama](https://ollama.com) di runtime GPU Google Colab, lengkap dengan UI Gradio untuk menarik, menghapus, dan mengobrol dengan model GGUF dari Hugging Face. Opsional: buka API Ollama ke internet lewat Cloudflare Tunnel.
 
 Script aman dijalankan ulang (idempotent): Ollama yang sudah terpasang dilewati, server lama dimatikan dulu, dan UI lama ditutup sebelum yang baru dibuat.
 
@@ -25,18 +25,18 @@ Script aman dijalankan ulang (idempotent): Ollama yang sudah terpasang dilewati,
 ## Cara pakai
 
 1. Buka [Google Colab](https://colab.research.google.com), buat notebook baru, dan pilih runtime T4 GPU.
-2. Buka `ollama.py`, lalu isi bagian **Pengaturan** di atas file (lihat tabel di bawah). Minimal `SECRETS["UI_PASSWORD"]`.
+2. Buka `main.py`, lalu isi bagian **Pengaturan** di atas file (lihat tabel di bawah). Minimal `SECRETS["UI_PASSWORD"]`.
 3. Tempel seluruh isi file ke satu cell, lalu jalankan.
 4. Tunggu sampai muncul baris `READY`. Link UI (`https://xxxx.gradio.live`) dicetak di baris `[OK  ] UI`.
 5. Buka link itu dan login dengan `UI_USER` dan `UI_PASSWORD`.
 
-Jika kamu memakai Colab CLI, file ini juga bisa dijalankan dengan `colab exec -f ollama.py`.
+Jika kamu memakai Colab CLI, file ini juga bisa dijalankan dengan `colab exec -f main.py`.
 
 > Cell sengaja tidak selesai karena ada loop keep-alive di akhir file. Klik **Stop** untuk berhenti, atau tunggu sampai `MAKS_JAM` tercapai.
 
 ## Pengaturan
 
-Semua ada di bagian atas `ollama.py`.
+Semua ada di bagian atas `main.py`.
 
 | Variabel | Fungsi | Default |
 |---|---|---|
@@ -93,7 +93,7 @@ Jika kamu memasang Cloudflare Access dengan service token, tambahkan header `CF-
 
 ## Keamanan
 
-- **Jangan commit atau bagikan `ollama.py` setelah kamu mengisi secrets.** Simpan salinan berisi secret di luar repo, atau isi secrets hanya di Colab.
+- **Jangan commit atau bagikan `main.py` setelah kamu mengisi secrets.** Simpan salinan berisi secret di luar repo, atau isi secrets hanya di Colab.
 - Link `gradio.live` bersifat publik dan berubah tiap run. Satu-satunya pengamannya adalah `UI_PASSWORD`, jadi pakai password yang kuat.
 - Ollama dijalankan dengan `OLLAMA_HOST=0.0.0.0:11434`, dan **API Ollama tidak punya autentikasi sendiri**. Jika memakai tunnel, pasang Cloudflare Access atau service token agar API tidak terbuka bebas.
 - Hasil `colab log` bisa memuat secret jika kamu mencetaknya. Jangan bagikan log mentah.
